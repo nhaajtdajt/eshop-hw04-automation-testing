@@ -1,0 +1,106 @@
+[
+  {
+    "id": "B01",
+    "group": "controls",
+    "title": "Pending chỉ hiện Xác nhận và Hủy",
+    "state": "pending",
+    "label": "Chờ xác nhận",
+    "buttons": [
+      "Xác nhận",
+      "Hủy"
+    ]
+  },
+  {
+    "id": "B02",
+    "group": "controls",
+    "title": "Confirmed chỉ hiện Giao hàng và Hủy",
+    "state": "confirmed",
+    "label": "Đã xác nhận",
+    "buttons": [
+      "Giao hàng",
+      "Hủy"
+    ]
+  },
+  {
+    "id": "B03",
+    "group": "controls",
+    "title": "Shipping chỉ hiện Hoàn thành",
+    "state": "shipping",
+    "label": "Đang giao",
+    "buttons": [
+      "Hoàn thành"
+    ]
+  },
+  {
+    "id": "B04",
+    "group": "controls",
+    "title": "Delivered là trạng thái cuối",
+    "state": "delivered",
+    "label": "Đã giao",
+    "buttons": []
+  },
+  {
+    "id": "B05",
+    "group": "transitions",
+    "title": "Admin xác nhận đơn pending",
+    "state": "pending",
+    "action": "Xác nhận",
+    "next": "Đã xác nhận"
+  },
+  {
+    "id": "B06",
+    "group": "transitions",
+    "title": "Admin giao đơn confirmed",
+    "state": "confirmed",
+    "action": "Giao hàng",
+    "next": "Đang giao"
+  },
+  {
+    "id": "B07",
+    "group": "transitions",
+    "title": "Admin hoàn thành đơn shipping",
+    "state": "shipping",
+    "action": "Hoàn thành",
+    "next": "Đã giao"
+  },
+  {
+    "id": "B08",
+    "group": "transitions",
+    "title": "Admin hủy đơn pending",
+    "state": "pending",
+    "action": "Hủy",
+    "next": "Đã hủy"
+  },
+  {
+    "id": "B09",
+    "group": "cancel",
+    "title": "Admin hủy đơn confirmed",
+    "state": "confirmed",
+    "action": "Hủy",
+    "next": "Đã hủy"
+  },
+  {
+    "id": "B10",
+    "group": "cancel",
+    "title": "Canceled là trạng thái cuối",
+    "state": "canceled",
+    "label": "Đã hủy",
+    "buttons": []
+  },
+  {
+    "id": "B11",
+    "group": "cancel",
+    "title": "Khách hủy đơn pending của mình",
+    "state": "pending",
+    "action": "Hủy đơn",
+    "next": "Đã hủy"
+  },
+  {
+    "id": "B12",
+    "group": "cancel",
+    "title": "Khách không thấy nút hủy trong đơn shipping",
+    "state": "shipping",
+    "label": "Đang giao",
+    "buttons": []
+  }
+]
