@@ -1,0 +1,63 @@
+[
+  {
+    "id": "A01",
+    "group": "entry",
+    "title": "Mở quên mật khẩu từ trang đăng nhập"
+  },
+  {
+    "id": "A02",
+    "group": "entry",
+    "title": "Email trống bị chặn bởi form"
+  },
+  {
+    "id": "A03",
+    "group": "entry",
+    "title": "Bước 1 có chỉ báo 1 / 2"
+  },
+  {
+    "id": "A04",
+    "group": "entry",
+    "title": "Bước 1 quay được về đăng nhập"
+  },
+  {
+    "id": "A05",
+    "group": "otp",
+    "title": "Email đã đăng ký chuyển tới form đặt lại"
+  },
+  {
+    "id": "A06",
+    "group": "otp",
+    "title": "Mã OTP demo có đúng 6 chữ số"
+  },
+  {
+    "id": "A07",
+    "group": "otp",
+    "title": "Bước 2 có chỉ báo 2 / 2"
+  },
+  {
+    "id": "A08",
+    "group": "otp",
+    "title": "Nút quay lại trở về đúng email trước đó"
+  },
+  {
+    "id": "A09",
+    "group": "reset",
+    "title": "Ô mật khẩu mới được che ký tự"
+  },
+  {
+    "id": "A10",
+    "group": "reset",
+    "title": "Có ô xác nhận mật khẩu mới"
+  },
+  {
+    "id": "A11",
+    "group": "reset",
+    "title": "Form chặn trường OTP và mật khẩu trống"
+  },
+  {
+    "id": "A12",
+    "group": "reset",
+    "title": "OTP của chính tài khoản và mật khẩu hợp lệ đổi mật khẩu thành công",
+    "newPassword": "Hw04Reset!2"
+  }
+]
