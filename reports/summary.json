@@ -1,0 +1,663 @@
+{
+  "student": "23120231",
+  "started": "2026-12-12T14:17:59.689Z",
+  "summary": [
+    {
+      "feature": "fr03",
+      "browser": "chromium",
+      "started": "2026-12-12T14:18:02.821Z",
+      "startTime": "2026-12-12T14:18:04.299Z",
+      "duration": 41146.494,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 6,
+      "flaky": 0,
+      "cases": [
+        {
+          "id": "A01",
+          "title": "A01 Mở quên mật khẩu từ trang đăng nhập",
+          "status": "passed"
+        },
+        {
+          "id": "A02",
+          "title": "A02 Email trống bị chặn bởi form",
+          "status": "passed"
+        },
+        {
+          "id": "A03",
+          "title": "A03 Bước 1 có chỉ báo 1 / 2",
+          "status": "failed"
+        },
+        {
+          "id": "A04",
+          "title": "A04 Bước 1 quay được về đăng nhập",
+          "status": "failed"
+        },
+        {
+          "id": "A05",
+          "title": "A05 Email đã đăng ký chuyển tới form đặt lại",
+          "status": "passed"
+        },
+        {
+          "id": "A06",
+          "title": "A06 Mã OTP demo có đúng 6 chữ số",
+          "status": "failed"
+        },
+        {
+          "id": "A07",
+          "title": "A07 Bước 2 có chỉ báo 2 / 2",
+          "status": "failed"
+        },
+        {
+          "id": "A08",
+          "title": "A08 Nút quay lại trở về đúng email trước đó",
+          "status": "passed"
+        },
+        {
+          "id": "A09",
+          "title": "A09 Ô mật khẩu mới được che ký tự",
+          "status": "passed"
+        },
+        {
+          "id": "A10",
+          "title": "A10 Có ô xác nhận mật khẩu mới",
+          "status": "failed"
+        },
+        {
+          "id": "A11",
+          "title": "A11 Form chặn trường OTP và mật khẩu trống",
+          "status": "passed"
+        },
+        {
+          "id": "A12",
+          "title": "A12 OTP của chính tài khoản và mật khẩu hợp lệ đổi mật khẩu thành công",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "feature": "fr03",
+      "browser": "firefox",
+      "started": "2026-12-12T14:18:02.831Z",
+      "startTime": "2026-12-12T14:18:04.299Z",
+      "duration": 99920.614,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 6,
+      "flaky": 0,
+      "cases": [
+        {
+          "id": "A01",
+          "title": "A01 Mở quên mật khẩu từ trang đăng nhập",
+          "status": "passed"
+        },
+        {
+          "id": "A02",
+          "title": "A02 Email trống bị chặn bởi form",
+          "status": "passed"
+        },
+        {
+          "id": "A03",
+          "title": "A03 Bước 1 có chỉ báo 1 / 2",
+          "status": "failed"
+        },
+        {
+          "id": "A04",
+          "title": "A04 Bước 1 quay được về đăng nhập",
+          "status": "failed"
+        },
+        {
+          "id": "A05",
+          "title": "A05 Email đã đăng ký chuyển tới form đặt lại",
+          "status": "passed"
+        },
+        {
+          "id": "A06",
+          "title": "A06 Mã OTP demo có đúng 6 chữ số",
+          "status": "failed"
+        },
+        {
+          "id": "A07",
+          "title": "A07 Bước 2 có chỉ báo 2 / 2",
+          "status": "failed"
+        },
+        {
+          "id": "A08",
+          "title": "A08 Nút quay lại trở về đúng email trước đó",
+          "status": "passed"
+        },
+        {
+          "id": "A09",
+          "title": "A09 Ô mật khẩu mới được che ký tự",
+          "status": "passed"
+        },
+        {
+          "id": "A10",
+          "title": "A10 Có ô xác nhận mật khẩu mới",
+          "status": "failed"
+        },
+        {
+          "id": "A11",
+          "title": "A11 Form chặn trường OTP và mật khẩu trống",
+          "status": "passed"
+        },
+        {
+          "id": "A12",
+          "title": "A12 OTP của chính tài khoản và mật khẩu hợp lệ đổi mật khẩu thành công",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "feature": "fr03",
+      "browser": "webkit",
+      "started": "2026-12-12T14:18:02.840Z",
+      "startTime": "2026-12-12T14:18:04.297Z",
+      "duration": 37824.936,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 6,
+      "flaky": 0,
+      "cases": [
+        {
+          "id": "A01",
+          "title": "A01 Mở quên mật khẩu từ trang đăng nhập",
+          "status": "passed"
+        },
+        {
+          "id": "A02",
+          "title": "A02 Email trống bị chặn bởi form",
+          "status": "passed"
+        },
+        {
+          "id": "A03",
+          "title": "A03 Bước 1 có chỉ báo 1 / 2",
+          "status": "failed"
+        },
+        {
+          "id": "A04",
+          "title": "A04 Bước 1 quay được về đăng nhập",
+          "status": "failed"
+        },
+        {
+          "id": "A05",
+          "title": "A05 Email đã đăng ký chuyển tới form đặt lại",
+          "status": "passed"
+        },
+        {
+          "id": "A06",
+          "title": "A06 Mã OTP demo có đúng 6 chữ số",
+          "status": "failed"
+        },
+        {
+          "id": "A07",
+          "title": "A07 Bước 2 có chỉ báo 2 / 2",
+          "status": "failed"
+        },
+        {
+          "id": "A08",
+          "title": "A08 Nút quay lại trở về đúng email trước đó",
+          "status": "passed"
+        },
+        {
+          "id": "A09",
+          "title": "A09 Ô mật khẩu mới được che ký tự",
+          "status": "passed"
+        },
+        {
+          "id": "A10",
+          "title": "A10 Có ô xác nhận mật khẩu mới",
+          "status": "failed"
+        },
+        {
+          "id": "A11",
+          "title": "A11 Form chặn trường OTP và mật khẩu trống",
+          "status": "passed"
+        },
+        {
+          "id": "A12",
+          "title": "A12 OTP của chính tài khoản và mật khẩu hợp lệ đổi mật khẩu thành công",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "feature": "fr10",
+      "browser": "chromium",
+      "started": "2026-12-12T14:19:44.417Z",
+      "startTime": "2026-12-12T14:19:46.025Z",
+      "duration": 31469.888000000003,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "cases": [
+        {
+          "id": "B09",
+          "title": "B09 Admin hủy đơn confirmed",
+          "status": "passed"
+        },
+        {
+          "id": "B10",
+          "title": "B10 Canceled là trạng thái cuối",
+          "status": "failed"
+        },
+        {
+          "id": "B11",
+          "title": "B11 Khách hủy đơn pending của mình",
+          "status": "passed"
+        },
+        {
+          "id": "B12",
+          "title": "B12 Khách không thấy nút hủy trong đơn shipping",
+          "status": "failed"
+        },
+        {
+          "id": "B01",
+          "title": "B01 Pending chỉ hiện Xác nhận và Hủy",
+          "status": "passed"
+        },
+        {
+          "id": "B02",
+          "title": "B02 Confirmed chỉ hiện Giao hàng và Hủy",
+          "status": "passed"
+        },
+        {
+          "id": "B03",
+          "title": "B03 Shipping chỉ hiện Hoàn thành",
+          "status": "passed"
+        },
+        {
+          "id": "B04",
+          "title": "B04 Delivered là trạng thái cuối",
+          "status": "passed"
+        },
+        {
+          "id": "B05",
+          "title": "B05 Admin xác nhận đơn pending",
+          "status": "passed"
+        },
+        {
+          "id": "B06",
+          "title": "B06 Admin giao đơn confirmed",
+          "status": "passed"
+        },
+        {
+          "id": "B07",
+          "title": "B07 Admin hoàn thành đơn shipping",
+          "status": "passed"
+        },
+        {
+          "id": "B08",
+          "title": "B08 Admin hủy đơn pending",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "feature": "fr10",
+      "browser": "firefox",
+      "started": "2026-12-12T14:19:44.433Z",
+      "startTime": "2026-12-12T14:19:46.034Z",
+      "duration": 111843.56,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "cases": [
+        {
+          "id": "B09",
+          "title": "B09 Admin hủy đơn confirmed",
+          "status": "passed"
+        },
+        {
+          "id": "B10",
+          "title": "B10 Canceled là trạng thái cuối",
+          "status": "failed"
+        },
+        {
+          "id": "B11",
+          "title": "B11 Khách hủy đơn pending của mình",
+          "status": "passed"
+        },
+        {
+          "id": "B12",
+          "title": "B12 Khách không thấy nút hủy trong đơn shipping",
+          "status": "failed"
+        },
+        {
+          "id": "B01",
+          "title": "B01 Pending chỉ hiện Xác nhận và Hủy",
+          "status": "passed"
+        },
+        {
+          "id": "B02",
+          "title": "B02 Confirmed chỉ hiện Giao hàng và Hủy",
+          "status": "passed"
+        },
+        {
+          "id": "B03",
+          "title": "B03 Shipping chỉ hiện Hoàn thành",
+          "status": "passed"
+        },
+        {
+          "id": "B04",
+          "title": "B04 Delivered là trạng thái cuối",
+          "status": "passed"
+        },
+        {
+          "id": "B05",
+          "title": "B05 Admin xác nhận đơn pending",
+          "status": "passed"
+        },
+        {
+          "id": "B06",
+          "title": "B06 Admin giao đơn confirmed",
+          "status": "passed"
+        },
+        {
+          "id": "B07",
+          "title": "B07 Admin hoàn thành đơn shipping",
+          "status": "passed"
+        },
+        {
+          "id": "B08",
+          "title": "B08 Admin hủy đơn pending",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "feature": "fr10",
+      "browser": "webkit",
+      "started": "2026-12-12T14:19:44.443Z",
+      "startTime": "2026-12-12T14:19:46.025Z",
+      "duration": 54675.111,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 2,
+      "flaky": 0,
+      "cases": [
+        {
+          "id": "B09",
+          "title": "B09 Admin hủy đơn confirmed",
+          "status": "passed"
+        },
+        {
+          "id": "B10",
+          "title": "B10 Canceled là trạng thái cuối",
+          "status": "failed"
+        },
+        {
+          "id": "B11",
+          "title": "B11 Khách hủy đơn pending của mình",
+          "status": "passed"
+        },
+        {
+          "id": "B12",
+          "title": "B12 Khách không thấy nút hủy trong đơn shipping",
+          "status": "failed"
+        },
+        {
+          "id": "B01",
+          "title": "B01 Pending chỉ hiện Xác nhận và Hủy",
+          "status": "passed"
+        },
+        {
+          "id": "B02",
+          "title": "B02 Confirmed chỉ hiện Giao hàng và Hủy",
+          "status": "passed"
+        },
+        {
+          "id": "B03",
+          "title": "B03 Shipping chỉ hiện Hoàn thành",
+          "status": "passed"
+        },
+        {
+          "id": "B04",
+          "title": "B04 Delivered là trạng thái cuối",
+          "status": "passed"
+        },
+        {
+          "id": "B05",
+          "title": "B05 Admin xác nhận đơn pending",
+          "status": "passed"
+        },
+        {
+          "id": "B06",
+          "title": "B06 Admin giao đơn confirmed",
+          "status": "passed"
+        },
+        {
+          "id": "B07",
+          "title": "B07 Admin hoàn thành đơn shipping",
+          "status": "passed"
+        },
+        {
+          "id": "B08",
+          "title": "B08 Admin hủy đơn pending",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "feature": "fr16",
+      "browser": "chromium",
+      "started": "2026-12-12T14:21:38.021Z",
+      "startTime": "2026-12-12T14:21:39.789Z",
+      "duration": 52226.12899999999,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 4,
+      "flaky": 0,
+      "cases": [
+        {
+          "id": "C09",
+          "title": "C09 Dòng trống tên bị từ chối và chỉ rõ lý do",
+          "status": "passed"
+        },
+        {
+          "id": "C10",
+          "title": "C10 Dòng giá 0 bị từ chối",
+          "status": "failed"
+        },
+        {
+          "id": "C11",
+          "title": "C11 Một dòng sai làm rollback toàn bộ file",
+          "status": "failed"
+        },
+        {
+          "id": "C12",
+          "title": "C12 File khác đuôi .csv không bật được import",
+          "status": "failed"
+        },
+        {
+          "id": "C01",
+          "title": "C01 Tải mẫu có đầy đủ header chuẩn",
+          "status": "passed"
+        },
+        {
+          "id": "C02",
+          "title": "C02 Nút import bị vô hiệu khi chưa chọn tệp",
+          "status": "passed"
+        },
+        {
+          "id": "C03",
+          "title": "C03 File chỉ có header không tạo bản xem trước",
+          "status": "passed"
+        },
+        {
+          "id": "C04",
+          "title": "C04 Xem trước đủ hai dòng theo đúng thứ tự",
+          "status": "passed"
+        },
+        {
+          "id": "C05",
+          "title": "C05 Import một dòng hợp lệ và còn sau tải lại",
+          "status": "passed"
+        },
+        {
+          "id": "C06",
+          "title": "C06 Import hai dòng hợp lệ và còn sau tải lại",
+          "status": "passed"
+        },
+        {
+          "id": "C07",
+          "title": "C07 Giá dương 1 đồng được giữ nguyên",
+          "status": "passed"
+        },
+        {
+          "id": "C08",
+          "title": "C08 Dấu phẩy trong ô có dấu nháy được đọc đúng",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "feature": "fr16",
+      "browser": "firefox",
+      "started": "2026-12-12T14:21:38.033Z",
+      "startTime": "2026-12-12T14:21:39.788Z",
+      "duration": 119735.899,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 4,
+      "flaky": 0,
+      "cases": [
+        {
+          "id": "C09",
+          "title": "C09 Dòng trống tên bị từ chối và chỉ rõ lý do",
+          "status": "passed"
+        },
+        {
+          "id": "C10",
+          "title": "C10 Dòng giá 0 bị từ chối",
+          "status": "failed"
+        },
+        {
+          "id": "C11",
+          "title": "C11 Một dòng sai làm rollback toàn bộ file",
+          "status": "failed"
+        },
+        {
+          "id": "C12",
+          "title": "C12 File khác đuôi .csv không bật được import",
+          "status": "failed"
+        },
+        {
+          "id": "C01",
+          "title": "C01 Tải mẫu có đầy đủ header chuẩn",
+          "status": "passed"
+        },
+        {
+          "id": "C02",
+          "title": "C02 Nút import bị vô hiệu khi chưa chọn tệp",
+          "status": "passed"
+        },
+        {
+          "id": "C03",
+          "title": "C03 File chỉ có header không tạo bản xem trước",
+          "status": "passed"
+        },
+        {
+          "id": "C04",
+          "title": "C04 Xem trước đủ hai dòng theo đúng thứ tự",
+          "status": "passed"
+        },
+        {
+          "id": "C05",
+          "title": "C05 Import một dòng hợp lệ và còn sau tải lại",
+          "status": "passed"
+        },
+        {
+          "id": "C06",
+          "title": "C06 Import hai dòng hợp lệ và còn sau tải lại",
+          "status": "passed"
+        },
+        {
+          "id": "C07",
+          "title": "C07 Giá dương 1 đồng được giữ nguyên",
+          "status": "passed"
+        },
+        {
+          "id": "C08",
+          "title": "C08 Dấu phẩy trong ô có dấu nháy được đọc đúng",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "feature": "fr16",
+      "browser": "webkit",
+      "started": "2026-12-12T14:21:38.044Z",
+      "startTime": "2026-12-12T14:21:39.788Z",
+      "duration": 58425.075,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 4,
+      "flaky": 0,
+      "cases": [
+        {
+          "id": "C09",
+          "title": "C09 Dòng trống tên bị từ chối và chỉ rõ lý do",
+          "status": "passed"
+        },
+        {
+          "id": "C10",
+          "title": "C10 Dòng giá 0 bị từ chối",
+          "status": "failed"
+        },
+        {
+          "id": "C11",
+          "title": "C11 Một dòng sai làm rollback toàn bộ file",
+          "status": "failed"
+        },
+        {
+          "id": "C12",
+          "title": "C12 File khác đuôi .csv không bật được import",
+          "status": "failed"
+        },
+        {
+          "id": "C01",
+          "title": "C01 Tải mẫu có đầy đủ header chuẩn",
+          "status": "passed"
+        },
+        {
+          "id": "C02",
+          "title": "C02 Nút import bị vô hiệu khi chưa chọn tệp",
+          "status": "passed"
+        },
+        {
+          "id": "C03",
+          "title": "C03 File chỉ có header không tạo bản xem trước",
+          "status": "passed"
+        },
+        {
+          "id": "C04",
+          "title": "C04 Xem trước đủ hai dòng theo đúng thứ tự",
+          "status": "passed"
+        },
+        {
+          "id": "C05",
+          "title": "C05 Import một dòng hợp lệ và còn sau tải lại",
+          "status": "passed"
+        },
+        {
+          "id": "C06",
+          "title": "C06 Import hai dòng hợp lệ và còn sau tải lại",
+          "status": "passed"
+        },
+        {
+          "id": "C07",
+          "title": "C07 Giá dương 1 đồng được giữ nguyên",
+          "status": "passed"
+        },
+        {
+          "id": "C08",
+          "title": "C08 Dấu phẩy trong ô có dấu nháy được đọc đúng",
+          "status": "failed"
+        }
+      ]
+    }
+  ]
+}

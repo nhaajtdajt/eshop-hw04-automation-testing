@@ -11,8 +11,8 @@ const browsers = browserFilter ? [browserFilter] : browserNames;
 if (features.some(name => !featureNames.includes(name)) || browsers.some(name => !browserNames.includes(name))) {
   throw new Error('Usage: npm run test:matrix -- [fr03|fr10|fr16] [chromium|firefox|webkit]');
 }
-const started = new Date().toISOString();
-const reports = resolve(process.env.HW04_REPORTS || '.runtime/runs', started.replace(/[:.]/g, '-'));
+const matrixStarted = new Date().toISOString();
+const reports = resolve(process.env.HW04_REPORTS || '.runtime/runs', matrixStarted.replace(/[:.]/g, '-'));
 const sut = resolve('.runtime/sut');
 const playwright = resolve('node_modules/@playwright/test/cli.js');
 const services = [];
@@ -48,7 +48,7 @@ async function waitFor(url, hasSeed = false) {
   throw new Error(`SUT did not start at ${url}`);
 }
 
-function runTests(feature, browser) {
+function runTests(feature, browser, started) {
   const env = { ...process.env, HW04_FEATURE: feature, HW04_BROWSER: browser,
     HW04_STARTED: started, HW04_REPORTS: reports };
   return new Promise((done, reject) => {
@@ -74,14 +74,19 @@ try {
   await Promise.all([waitFor('http://localhost:3000/api/products', true),
     waitFor('http://localhost:5173'), waitFor('http://localhost:5174')]);
   for (const feature of features) {
-    for (const browser of browsers) {
-      const code = await runTests(feature, browser);
+    const runs = await Promise.allSettled(browsers.map(async browser => {
+      const started = new Date().toISOString();
+      const code = await runTests(feature, browser, started);
       const report = JSON.parse(await readFile(resolve(reports, feature, browser, 'results.json'), 'utf8'));
       if (code > 1 || report.errors.length) throw new Error(`Runner error: ${feature}/${browser}`);
-      summary.push({ feature, browser, ...report.stats });
+      return { feature, browser, started, ...report.stats };
+    }));
+    for (const run of runs) {
+      if (run.status === 'rejected') throw run.reason;
+      summary.push(run.value);
     }
   }
-  await writeFile(resolve(reports, 'matrix.json'), JSON.stringify({ student: '23120231', started, summary }, null, 2));
+  await writeFile(resolve(reports, 'matrix.json'), JSON.stringify({ student: '23120231', started: matrixStarted, summary }, null, 2));
   console.table(summary);
   console.log(`Evidence: ${reports}`);
   process.exitCode = summary.some(row => row.unexpected || row.skipped || row.flaky) ? 1 : 0;
