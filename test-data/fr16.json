@@ -1,0 +1,171 @@
+[
+  {
+    "id": "C01",
+    "group": "preview",
+    "title": "Tải mẫu có đầy đủ header chuẩn"
+  },
+  {
+    "id": "C02",
+    "group": "preview",
+    "title": "Nút import bị vô hiệu khi chưa chọn tệp"
+  },
+  {
+    "id": "C03",
+    "group": "preview",
+    "title": "File chỉ có header không tạo bản xem trước",
+    "rows": []
+  },
+  {
+    "id": "C04",
+    "group": "preview",
+    "title": "Xem trước đủ hai dòng theo đúng thứ tự",
+    "rows": [
+      [
+        "A",
+        12000,
+        "Bút xanh",
+        "",
+        1
+      ],
+      [
+        "B",
+        25000,
+        "Vở kẻ",
+        "",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "C05",
+    "group": "valid",
+    "title": "Import một dòng hợp lệ và còn sau tải lại",
+    "rows": [
+      [
+        "Single",
+        12000,
+        "Sản phẩm mẫu",
+        "",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "C06",
+    "group": "valid",
+    "title": "Import hai dòng hợp lệ và còn sau tải lại",
+    "rows": [
+      [
+        "BatchA",
+        11000,
+        "Sản phẩm A",
+        "",
+        1
+      ],
+      [
+        "BatchB",
+        12500,
+        "Sản phẩm B",
+        "",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "C07",
+    "group": "valid",
+    "title": "Giá dương 1 đồng được giữ nguyên",
+    "rows": [
+      [
+        "OneDong",
+        1,
+        "Mốc giá nhỏ nhất theo số nguyên",
+        "",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "C08",
+    "group": "valid",
+    "title": "Dấu phẩy trong ô có dấu nháy được đọc đúng",
+    "rows": [
+      [
+        "Quoted",
+        18000,
+        "Màu đỏ, cỡ M",
+        "",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "C09",
+    "group": "invalid",
+    "title": "Dòng trống tên bị từ chối và chỉ rõ lý do",
+    "rows": [
+      [
+        "",
+        12000,
+        "Thiếu tên",
+        "",
+        1
+      ]
+    ],
+    "inserted": 0,
+    "reason": "Thiếu tên sản phẩm"
+  },
+  {
+    "id": "C10",
+    "group": "invalid",
+    "title": "Dòng giá 0 bị từ chối",
+    "rows": [
+      [
+        "Zero",
+        0,
+        "Giá bằng không",
+        "",
+        1
+      ]
+    ],
+    "inserted": 0
+  },
+  {
+    "id": "C11",
+    "group": "invalid",
+    "title": "Một dòng sai làm rollback toàn bộ file",
+    "rows": [
+      [
+        "KeepOut",
+        14000,
+        "Dòng hợp lệ trước dòng lỗi",
+        "",
+        1
+      ],
+      [
+        "",
+        13000,
+        "Thiếu tên",
+        "",
+        1
+      ]
+    ],
+    "inserted": 0,
+    "reason": "Thiếu tên sản phẩm"
+  },
+  {
+    "id": "C12",
+    "group": "invalid",
+    "title": "File khác đuôi .csv không bật được import",
+    "file": "products.txt",
+    "rows": [
+      [
+        "WrongExt",
+        12000,
+        "Đuôi tệp sai",
+        "",
+        1
+      ]
+    ]
+  }
+]
