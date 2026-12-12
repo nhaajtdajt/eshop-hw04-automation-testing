@@ -11,10 +11,18 @@ export const test = base.extend({
   failureScreenshot: [async ({ page }, use, info) => {
     await use();
     if (info.status === info.expectedStatus || page.isClosed()) return;
-    const masked = page.getByText(/^Mã OTP của bạn là:/).or(page.locator('form input'));
+    const otp = page.getByText(/^Mã OTP của bạn là:/);
+    const masked = otp.or(page.locator('form input'));
     await info.attach('ui-failure', {
       body: await page.screenshot({ mask: [masked], animations: 'disabled', timeout: 3000 }),
       contentType: 'image/png',
+    });
+    // Playwright collects the accessibility snapshot as the context closes.
+    await otp.evaluateAll(elements => {
+      for (const element of elements) element.textContent = 'Mã OTP của bạn là: [đã ẩn]';
+    });
+    await page.locator('form input').evaluateAll(elements => {
+      for (const element of elements) element.value = '';
     });
   }, { auto: true }],
 });

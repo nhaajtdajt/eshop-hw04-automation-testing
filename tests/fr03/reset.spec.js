@@ -2,7 +2,7 @@ import { test, expect, cases, shop, shopLogin } from '../fixtures.js';
 import { newPassword, otpField, otpMessage, requestOtp, resetButton } from './forms.js';
 
 for (const item of cases('fr03', 'reset')) {
-  test(`${item.id} ${item.title}`, async ({ page }) => {
+  test(`${item.id} ${item.title}`, async ({ page }, info) => {
     const customer = await requestOtp(page);
     if (item.id === 'A09') {
       await expect(newPassword(page)).toHaveAttribute('type', 'password');
@@ -25,7 +25,9 @@ for (const item of cases('fr03', 'reset')) {
         return message;
       }).catch(() => '');
       await resetButton(page).click();
-      expect(await dialog).not.toMatch(/mật khẩu quá yếu/i);
+      const message = await dialog;
+      await info.attach('reset-feedback', { body: message, contentType: 'text/plain' });
+      expect(message).not.toMatch(/mật khẩu quá yếu/i);
       await expect(page).toHaveURL(`${shop}/login`);
       await shopLogin(page, { email: customer.email, password: item.newPassword });
     }

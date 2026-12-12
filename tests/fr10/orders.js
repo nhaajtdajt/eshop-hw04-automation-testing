@@ -10,6 +10,7 @@ export async function openOrder(page, item, asCustomer = false) {
   }
   const row = orderRow(page, customer.orderId);
   await expect(row).toBeVisible();
+  await row.scrollIntoViewIfNeeded();
   return row;
 }
 

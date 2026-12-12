@@ -20,7 +20,8 @@ for (const item of cases('fr16', 'invalid')) {
     const report = page.getByText(/import hoàn tất:/i);
     await expect(report.or(page.getByText(/^❌/))).toBeVisible();
     if (item.id === 'C10' || item.id === 'C11') {
-      await info.attach('import-result', { body: await page.screenshot(), contentType: 'image/png' });
+      const card = page.getByRole('heading', { name: /import sản phẩm từ csv/i }).locator('../..');
+      await info.attach('import-result', { body: await card.screenshot(), contentType: 'image/png' });
     }
     if (await report.count()) await expect.soft(report).toContainText(`${item.inserted}/${rows.length}`);
     else await expect(page.getByText(/❌/)).toBeVisible();
