@@ -18,7 +18,7 @@ Mục 5 đề HW04 yêu cầu giữ ba tính năng web từ HW02. Phân công v�
 
 ## Kết quả lượt chạy chốt
 
-Lượt chốt bắt đầu lúc `2026-12-12T14:17:59.689Z` (21:17:59 ngày 12/12 giờ Việt Nam). Mỗi cặp feature và browser có một Playwright HTML report với dòng `Run by: 23120231` và timestamp riêng, kiểm tra bằng cách mở cả chín report. Ba trình duyệt cho cùng số liệu và cùng danh sách ca fail.
+Lượt chạy toàn bộ ma trận thực hiện lúc `2026-12-12T14:17:59.689Z` (21:17:59 ngày 12/12 giờ Việt Nam), và riêng phân hệ FR-16 được chạy lại lúc `2026-12-13T03:33:29.028Z` (10:33:29 ngày 13/12 giờ Việt Nam) sau khi sinh viên tự rà soát và bổ sung phép kiểm rollback cho ca C11. Mỗi cặp feature và browser có một Playwright HTML report với dòng `Run by: 23120231` và timestamp riêng, đã kiểm tra bằng cách mở cả chín report. Ba trình duyệt cho cùng số liệu và cùng danh sách ca fail.
 
 | Feature | Chromium | Firefox | WebKit | Ca fail trên cả ba |
 |---|---:|---:|---:|---|
@@ -34,9 +34,9 @@ Tổng 36 ca độc lập, 108 lần thực thi, 72 pass, 36 fail và 0 skip. A0
 |---|---|---|
 | A09, lấy OTP và kiểm tra che mật khẩu | Firefox báo timeout ở bước lấy OTP trước khi chạy assertion của A09. Chọn sẵn `input[type=password]` khiến sai thuộc tính trông giống thiếu ô. | `b41217a` chờ phản hồi POST đúng endpoint rồi chờ bước 2. Định vị ô từ nhãn, kiểm tra `type` ở assertion. Lượt chốt pass A09 trên cả ba browser. |
 | B10, B12, nút trên trạng thái đơn | Kiểm tra toàn trang có thể khớp nút thuộc đơn khác. Khi có nhiều đơn, ảnh có thể chụp ngoài hàng mục tiêu. | Khoanh đúng hàng theo ID, xác minh trạng thái trước rồi kiểm tra nút. Cuộn đến hàng trước khi lưu ảnh. Hai ca fail trên ba browser; bằng chứng là điều khiển hiển thị trong đúng hàng. |
-| C11, import all-or-nothing | Dòng thông báo hoàn tất chung không đủ để kết luận cả lô thành công hoặc thất bại. | Ghi lại số đếm dòng, kiểm tra lý do thiếu tên, rồi tải lại để kiểm tra sản phẩm hợp lệ. Ảnh thẻ kết quả ghi 1/2, và assertion tồn tại sau tải lại xác nhận lỗi rollback. |
+| C11, import all-or-nothing | Thông báo hoàn tất chung chưa đủ chứng minh rollback nguyên tử; `invalid.spec.js` chưa đối chiếu tổng số dòng bảng trước/sau import (làm ca tên trống như C09 bỏ qua bước tải lại), `getByText(reason)` và `product()` chưa khoanh vùng đúng thẻ import và bảng `Tên SP`. | Sinh viên rà soát và sửa `tests/fr16/csv.js`, `tests/fr16/invalid.spec.js`: lưu `beforeCount` trước import, khoanh vùng `importCard` và `productTable`, luôn reload kiểm tra `toHaveCount(beforeCount)` lẫn sự vắng mặt của `KeepOut`. Chạy lại 3 trình duyệt: ảnh ghi `1/2` kèm `Hàng 3: Thiếu tên sản phẩm`, bảng tăng `9 → 10` dòng và `KeepOut` còn sau tải lại, xác nhận đủ 3 bằng chứng lỗi rollback. |
 
-Rà soát trong bảng là phần kỹ thuật do Codex thực hiện. Phần sinh viên tự kiểm tra, nhận xét và mô tả sửa đổi thực sự của mình cần hoàn thiện trong video và phụ lục riêng.
+Chi tiết tự rà soát và kết quả kiểm tra lại ca C11 được ghi nhận thêm trong [phiếu tự rà soát](../submission/private/Student_Review.md) và [AI Critique](../submission/private/AI_Critique.md); phần thuyết minh trực tiếp thực hiện trong video demo.
 
 ## Giới hạn ca
 
