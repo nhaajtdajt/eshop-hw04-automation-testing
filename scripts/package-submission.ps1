@@ -2,7 +2,8 @@ param(
     [switch]$Draft,
     [string]$DemoLink,
     [string]$SkillDemoLink,
-    [int[]]$Scores
+    [int[]]$Scores,
+    [string]$DraftNote
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,9 +13,8 @@ $submission = Join-Path $root 'submission'
 $stage = Join-Path $root ('.runtime/submission-' + [guid]::NewGuid().ToString('N'))
 $maximum = @(25, 25, 25, 15, 10)
 
-if ($Draft) {
-    $suffix = 'DRAFT'
-} else {
+$includeAssessment = -not $Draft -or $DemoLink -or $Scores
+if ($includeAssessment) {
     if ($DemoLink -notmatch '^https://(?:www\.)?(?:youtu\.be/[\w-]{11}|youtube\.com/watch\?v=[\w-]{11})(?:[?&].*)?$') {
         throw 'Provide the real unlisted YouTube URL with -DemoLink.'
     }
@@ -26,8 +26,8 @@ if ($Draft) {
             throw "Self-assessment criterion $($i+1) must be between 0 and $($maximum[$i])."
         }
     }
-    $suffix = '{0:D3}' -f (($Scores | Measure-Object -Sum).Sum -as [int])
 }
+$suffix = if ($Draft) { 'DRAFT' } else { '{0:D3}' -f (($Scores | Measure-Object -Sum).Sum -as [int]) }
 
 New-Item -Path $stage -ItemType Directory -Force | Out-Null
 $archive = "$stage.tar"
@@ -39,18 +39,15 @@ Remove-Item -LiteralPath $archive
 
 $appendix = Join-Path $stage 'appendix'
 New-Item -Path $appendix -ItemType Directory | Out-Null
-foreach ($file in @('AI_Audit.md','AI_Audit.pdf','AI_Critique.md','AI_Critique.pdf')) {
+foreach ($file in @('AI_Audit.md','AI_Audit.pdf','AI_Critique.md','AI_Critique.pdf','Student_Review.md')) {
     Copy-Item -LiteralPath (Join-Path $private $file) -Destination $appendix
-}
-if ($Draft) {
-    Copy-Item -LiteralPath (Join-Path $private 'Student_Review.md') -Destination $appendix
 }
 git -C $root log --format='%h %as %s' --name-only | Set-Content -LiteralPath (Join-Path $stage 'Git_Commit_Log.txt') -Encoding utf8
 if ($LASTEXITCODE) { throw 'Unable to export the Git commit log.' }
 
 $readmePath = Join-Path $stage 'README.md'
 $readme = Get-Content -LiteralPath $readmePath -Raw -Encoding utf8
-if (-not $Draft) {
+if ($includeAssessment) {
     $placeholders = @('Task 1 · Feature A', 'Task 1 · Feature B', 'Task 1 · Feature C', 'Task 2 · Demo video', 'Agent Skill')
     for ($i = 0; $i -lt $placeholders.Count; $i++) {
         $label = [regex]::Escape($placeholders[$i])
@@ -61,7 +58,10 @@ if (-not $Draft) {
     $readme = $readme.Replace('Chờ URL có phần thuyết minh của sinh viên.', "[Xem video]($DemoLink).")
     if ($SkillDemoLink) { $readme += "`n[Video Agent Skill]($SkillDemoLink)`n" }
 }
-$readme += "`n[AI Audit (PDF)](appendix/AI_Audit.pdf) · [AI Critique (PDF)](appendix/AI_Critique.pdf) · [Git commit log](Git_Commit_Log.txt)`n"
+if ($Draft -and $DraftNote) {
+    $readme = $readme -replace '(?m)^(# [^\r\n]+)', "`$1`n`n> **Bản nháp.** $DraftNote"
+}
+$readme += "`n[AI Audit (PDF)](appendix/AI_Audit.pdf) · [AI Critique (PDF)](appendix/AI_Critique.pdf) · [Phiếu tự rà soát](appendix/Student_Review.md) · [Git commit log](Git_Commit_Log.txt)`n"
 Set-Content -LiteralPath $readmePath -Value $readme -Encoding utf8
 
 $zip = Join-Path $submission "23120231_HW04_AI_Automation_$suffix.zip"

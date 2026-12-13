@@ -36,7 +36,7 @@ Tổng 36 ca độc lập, 108 lần thực thi, 72 pass, 36 fail và 0 skip. A0
 | B10, B12, nút trên trạng thái đơn | Kiểm tra toàn trang có thể khớp nút thuộc đơn khác. Khi có nhiều đơn, ảnh có thể chụp ngoài hàng mục tiêu. | Khoanh đúng hàng theo ID, xác minh trạng thái trước rồi kiểm tra nút. Cuộn đến hàng trước khi lưu ảnh. Hai ca fail trên ba browser; bằng chứng là điều khiển hiển thị trong đúng hàng. |
 | C11, import all-or-nothing | Thông báo hoàn tất chung chưa đủ chứng minh rollback nguyên tử; `invalid.spec.js` chưa đối chiếu tổng số dòng bảng trước/sau import (làm ca tên trống như C09 bỏ qua bước tải lại), `getByText(reason)` và `product()` chưa khoanh vùng đúng thẻ import và bảng `Tên SP`. | Sinh viên rà soát và sửa `tests/fr16/csv.js`, `tests/fr16/invalid.spec.js`: lưu `beforeCount` trước import, khoanh vùng `importCard` và `productTable`, luôn reload kiểm tra `toHaveCount(beforeCount)` lẫn sự vắng mặt của `KeepOut`. Chạy lại 3 trình duyệt: ảnh ghi `1/2` kèm `Hàng 3: Thiếu tên sản phẩm`, bảng tăng `9 → 10` dòng và `KeepOut` còn sau tải lại, xác nhận đủ 3 bằng chứng lỗi rollback. |
 
-Chi tiết tự rà soát và kết quả kiểm tra lại ca C11 được ghi nhận thêm trong [phiếu tự rà soát](../submission/private/Student_Review.md) và [AI Critique](../submission/private/AI_Critique.md); phần thuyết minh trực tiếp thực hiện trong video demo.
+Phụ lục hồ sơ nộp có phiếu tự rà soát, AI Critique và AI Audit Report. Phiếu tự rà soát mô tả các thay đổi của sinh viên và cách chạy lại C11. Link video thuyết minh nằm trong [README của hồ sơ nộp](../README.md).
 
 ## Giới hạn ca
 
